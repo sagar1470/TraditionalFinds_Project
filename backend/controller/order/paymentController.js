@@ -98,7 +98,7 @@ const paymentController = async (req, res) => {
 
             lineItems.push({
                 price_data: {
-                    currency: 'NPR',
+                    currency: 'usd',
                     product_data: {
                         name: product.productName,
                         // Stripe accepts at most 8 images and rejects non-URLs
