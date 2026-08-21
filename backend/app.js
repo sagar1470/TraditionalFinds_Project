@@ -41,9 +41,20 @@ const allowedOrigins = (process.env.FRONTEND_URL || "")
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
+      if (!origin) return callback(null, true);
+
+      const normalizedOrigin = origin.replace(/\/$/, "");
+
+      // Allow explicitly listed origins
+      if (allowedOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
+
+      // Allow any Vercel preview deployment for this project
+      if (/^https:\/\/traditional-finds-project[a-z0-9-]*\.vercel\.app$/.test(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
       return callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
