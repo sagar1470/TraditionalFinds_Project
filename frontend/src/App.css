@@ -1,0 +1,66 @@
+/* ==========================================================================
+   App-level animations.
+
+   Design tokens, buttons, cards, inputs and scrollbar utilities now live in
+   index.css / tailwind.config.js. Only page-specific keyframes remain here.
+   ========================================================================== */
+
+/* Auth pages (Login / Signup) — floating avatar frame */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-ping-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Checkout success / cancel confirmation cards */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Carousel / rail progress indicator */
+@keyframes progress-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-bar {
+  transform-origin: left;
+  animation: progress-bar 6s linear forwards;
+}
