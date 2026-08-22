@@ -7,6 +7,7 @@ import SummaryApi from '../common'
 import displayNPRCurrency from '../helpers/displayCurrency'
 import EmptyState from '../components/ui/EmptyState'
 import PageHeader from '../components/ui/PageHeader'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const PaymentStatusBadge = ({ status }) => {
   const normalised = (status || '').toLowerCase()
@@ -28,7 +29,7 @@ const AllPaidOrder = () => {
   const fetchOrders = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(SummaryApi.AllOrder.url, {
+      const response = await fetchWithAuth(SummaryApi.AllOrder.url, {
         method: SummaryApi.AllOrder.method,
         credentials: 'include',
       })

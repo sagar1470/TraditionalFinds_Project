@@ -19,6 +19,7 @@ import Context from '../context'
 import RecommandedProduct from '../components/RecommandedProduct'
 import Rating from '../components/ui/Rating'
 import defaultAvatar from '../assest/defaultprofilepic.jpeg'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const categoryLabel = (value) =>
   productCategory.find((category) => category.value === value)?.label || value
@@ -54,7 +55,7 @@ const ProductDetails = () => {
 
     const fetchProduct = async () => {
       try {
-        const response = await fetch(SummaryApi.productDetails.url, {
+        const response = await fetchWithAuth(SummaryApi.productDetails.url, {
           method: SummaryApi.productDetails.method,
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ productId: id }),
@@ -83,7 +84,7 @@ const ProductDetails = () => {
   const fetchComments = useCallback(async () => {
     setLoadingComments(true)
     try {
-      const response = await fetch(SummaryApi.GetComment.url, {
+      const response = await fetchWithAuth(SummaryApi.GetComment.url, {
         method: SummaryApi.GetComment.method,
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ productId: id }),
@@ -108,7 +109,7 @@ const ProductDetails = () => {
 
     setPostingComment(true)
     try {
-      const response = await fetch(SummaryApi.AddComment.url, {
+      const response = await fetchWithAuth(SummaryApi.AddComment.url, {
         method: SummaryApi.AddComment.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

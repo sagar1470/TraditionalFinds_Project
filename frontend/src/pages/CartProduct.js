@@ -19,6 +19,7 @@ import productCategory from '../helpers/productCategory'
 import EmptyState from '../components/ui/EmptyState'
 import Modal from '../components/ui/Modal'
 import PlaceOrder from '../components/PlaceOrder'
+import { fetchWithAuth } from '../helpers/authToken'
 
 /* Mirrors MIN_PER_ITEM / MAX_PER_ITEM in backend/helper/cartLimits.js. The server
    clamps too — this copy only exists so the buttons can disable at the bounds
@@ -93,9 +94,8 @@ const CartProduct = () => {
   /* --- Data --------------------------------------------------------------- */
   const fetchCart = useCallback(async () => {
     try {
-      const response = await fetch(SummaryApi.DisplayingAddedCartProduct.url, {
+      const response = await fetchWithAuth(SummaryApi.DisplayingAddedCartProduct.url, {
         method: SummaryApi.DisplayingAddedCartProduct.method,
-        credentials: 'include',
         headers: { 'content-type': 'application/json' },
       })
       const result = await response.json()
@@ -129,9 +129,8 @@ const CartProduct = () => {
 
   const fetchPendingRequest = useCallback(async () => {
     try {
-      const response = await fetch(SummaryApi.PendingOrderRequest.url, {
+      const response = await fetchWithAuth(SummaryApi.PendingOrderRequest.url, {
         method: SummaryApi.PendingOrderRequest.method,
-        credentials: 'include',
         headers: { 'content-type': 'application/json' },
       })
       const result = await response.json()
@@ -169,9 +168,8 @@ const CartProduct = () => {
         const quantity = pendingQty.current[id]
         if (quantity === undefined) return
 
-        fetch(SummaryApi.UpdateCartProduct.url, {
+        fetchWithAuth(SummaryApi.UpdateCartProduct.url, {
           method: SummaryApi.UpdateCartProduct.method,
-          credentials: 'include',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ _id: id, quantity }),
           keepalive: true,
@@ -270,7 +268,7 @@ const CartProduct = () => {
       markSyncing(id, true)
 
       try {
-        const response = await fetch(SummaryApi.UpdateCartProduct.url, {
+        const response = await fetchWithAuth(SummaryApi.UpdateCartProduct.url, {
           method: SummaryApi.UpdateCartProduct.method,
           credentials: 'include',
           headers: { 'content-type': 'application/json' },
@@ -337,7 +335,7 @@ const CartProduct = () => {
   const restoreItem = useCallback(
     async (snapshot) => {
       try {
-        const response = await fetch(SummaryApi.addToCartProduct.url, {
+        const response = await fetchWithAuth(SummaryApi.addToCartProduct.url, {
           method: SummaryApi.addToCartProduct.method,
           credentials: 'include',
           headers: { 'content-type': 'application/json' },
@@ -396,7 +394,7 @@ const CartProduct = () => {
     }
 
     try {
-      const response = await fetch(SummaryApi.DeleteCartProduct.url, {
+      const response = await fetchWithAuth(SummaryApi.DeleteCartProduct.url, {
         method: SummaryApi.DeleteCartProduct.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },
@@ -449,7 +447,7 @@ const CartProduct = () => {
   const clearCart = async () => {
     setClearing(true)
     try {
-      const response = await fetch(SummaryApi.ClearCart.url, {
+      const response = await fetchWithAuth(SummaryApi.ClearCart.url, {
         method: SummaryApi.ClearCart.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },
@@ -503,7 +501,7 @@ const CartProduct = () => {
     setPayingNow(true)
     try {
       const stripe = await loadStripe(publishableKey)
-      const response = await fetch(SummaryApi.payment.url, {
+      const response = await fetchWithAuth(SummaryApi.payment.url, {
         method: SummaryApi.payment.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

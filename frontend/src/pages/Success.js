@@ -5,6 +5,7 @@ import { FiAlertTriangle, FiClock } from 'react-icons/fi';
 import SUCCESSIMAGE from '../assest/success.gif';
 import SummaryApi from '../common';
 import Context from '../context';
+import { fetchWithAuth } from '../helpers/authToken';
 
 /* ============================================================================
  * Landing page for Stripe's success_url.
@@ -45,7 +46,7 @@ const Success = () => {
 
   const confirmPayment = useCallback(async () => {
     try {
-      const response = await fetch(SummaryApi.ConfirmOrder.url, {
+      const response = await fetchWithAuth(SummaryApi.ConfirmOrder.url, {
         method: SummaryApi.ConfirmOrder.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

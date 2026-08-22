@@ -8,6 +8,7 @@ import Context from '../context'
 import AuthLayout from '../components/auth/AuthLayout'
 import FormField from '../components/ui/FormField'
 import PasswordInput from '../components/ui/PasswordInput'
+import { setToken } from '../helpers/authToken'
 
 const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -43,6 +44,10 @@ const Login = () => {
 
       if (result?.success) {
         toast.success(result.message || 'Signed in')
+        // Store token in localStorage for cross-site auth
+        if (result.token) {
+          setToken(result.token)
+        }
         // Refresh session state before navigating, so the header renders the
         // signed-in state on the very first paint of the next page
         await Promise.all([fetchUserDetails?.(), fetchUserAddToCart?.()])

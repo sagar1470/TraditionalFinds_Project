@@ -43,7 +43,15 @@ const verifyAsync = promisify(jwt.verify);
 
 async function authToken(req, res, next) {
   try {
-    const token = req.cookies?.token;
+    // Prefer Authorization header (works cross-site), fall back to cookie (local dev)
+    let token = null;
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      token = authHeader.slice(7);
+    }
+    if (!token) {
+      token = req.cookies?.token;
+    }
 
     if (!token) {
       return res.status(401).json({

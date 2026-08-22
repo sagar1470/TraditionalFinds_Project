@@ -22,6 +22,7 @@ import SummaryApi from '../common'
 import Context from '../context'
 import displayNPRCurrency from '../helpers/displayCurrency'
 import EmptyState from '../components/ui/EmptyState'
+import { fetchWithAuth } from '../helpers/authToken'
 
 /* GET /api/myorder reads orderRequestModel, which holds every order the customer
    has placed — paid or not. Fields: BuyerName, BuyerEmail, address, BuyerCity,
@@ -188,7 +189,7 @@ const MyOrder = () => {
   const fetchOrders = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(SummaryApi.UserOrder.url, {
+      const response = await fetchWithAuth(SummaryApi.UserOrder.url, {
         method: SummaryApi.UserOrder.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },
@@ -250,7 +251,7 @@ const MyOrder = () => {
     setPayingId(order._id)
     try {
       const stripe = await loadStripe(publishableKey)
-      const response = await fetch(SummaryApi.payment.url, {
+      const response = await fetchWithAuth(SummaryApi.payment.url, {
         method: SummaryApi.payment.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

@@ -11,6 +11,7 @@ import ScrollToTop from './components/ScrollToTop'
 import SummaryApi from './common'
 import Context from './context'
 import { setUserDetails } from './store/userSlice'
+import { fetchWithAuth } from './helpers/authToken'
 
 function App() {
   const dispatch = useDispatch()
@@ -28,9 +29,8 @@ function App() {
      request threw an unhandled rejection on every anonymous page load. */
   const fetchUserDetails = useCallback(async () => {
     try {
-      const response = await fetch(SummaryApi.current_user.url, {
+      const response = await fetchWithAuth(SummaryApi.current_user.url, {
         method: SummaryApi.current_user.method,
-        credentials: 'include',
       })
       const result = await response.json()
 
@@ -38,7 +38,6 @@ function App() {
         dispatch(setUserDetails(result.data))
       }
     } catch (error) {
-      // Signed out, or the API is unreachable — render the public UI either way.
       console.warn('Could not load user details:', error?.message)
     } finally {
       setAuthChecked(true)
@@ -47,9 +46,8 @@ function App() {
 
   const fetchUserAddToCart = useCallback(async () => {
     try {
-      const response = await fetch(SummaryApi.addToCartProductCount.url, {
+      const response = await fetchWithAuth(SummaryApi.addToCartProductCount.url, {
         method: SummaryApi.addToCartProductCount.method,
-        credentials: 'include',
       })
       const result = await response.json()
 

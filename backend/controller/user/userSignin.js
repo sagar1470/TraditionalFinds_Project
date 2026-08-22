@@ -69,6 +69,7 @@ async function userSignInController(req, res) {
                 success: true,
                 error: false,
                 message: "Login Successfully",
+                token,
             });
 
     } catch (err) {

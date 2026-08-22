@@ -6,6 +6,7 @@ import SummaryApi from '../common'
 import locationOptions from '../helpers/location'
 import displayNPRCurrency from '../helpers/displayCurrency'
 import Modal from './ui/Modal'
+import { fetchWithAuth } from '../helpers/authToken'
 
 /**
  * Delivery details step, shown before payment.
@@ -95,7 +96,7 @@ const PlaceOrder = ({
 
     setSubmitting(true)
     try {
-      const response = await fetch(SummaryApi.OrderRequest.url, {
+      const response = await fetchWithAuth(SummaryApi.OrderRequest.url, {
         method: SummaryApi.OrderRequest.method,
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

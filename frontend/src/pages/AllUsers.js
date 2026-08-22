@@ -8,6 +8,7 @@ import ROLE from '../common/role'
 import ChangeUserRole from '../components/ChangeUserRole'
 import EmptyState from '../components/ui/EmptyState'
 import PageHeader from '../components/ui/PageHeader'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const ROLE_STYLES = {
   [ROLE.ADMIN]: 'bg-clay-700 text-white',
@@ -30,7 +31,7 @@ const AllUsers = () => {
   const fetchAllUsers = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(SummaryApi.AllUser.url, {
+      const response = await fetchWithAuth(SummaryApi.AllUser.url, {
         method: SummaryApi.AllUser.method,
         credentials: 'include',
       })

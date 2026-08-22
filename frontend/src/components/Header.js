@@ -25,6 +25,7 @@ import { setUserDetails } from '../store/userSlice'
 import productCategory from '../helpers/productCategory'
 import useDismiss from '../hooks/useDismiss'
 import EditProfileModal from './EditProfileModal'
+import { fetchWithAuth, clearToken } from '../helpers/authToken'
 
 const Header = () => {
   const user = useSelector((state) => state?.user?.user)
@@ -107,14 +108,14 @@ const Header = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch(SummaryApi.logout.url, {
+      const response = await fetchWithAuth(SummaryApi.logout.url, {
         method: SummaryApi.logout.method,
-        credentials: 'include',
       })
       const result = await response.json()
 
       if (result.success) {
         toast.success(result.message)
+        clearToken()
         dispatch(setUserDetails(null))
         navigate('/')
       } else {

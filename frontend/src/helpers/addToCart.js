@@ -1,6 +1,7 @@
 
 import SummaryApi from "../common"
 import { toast } from "react-toastify"
+import { fetchWithAuth } from "./authToken"
 
 
 const addToCart = async (e, id) => {
@@ -8,9 +9,8 @@ const addToCart = async (e, id) => {
   e?.preventDefault()
 
 
-  const response = await fetch(SummaryApi.addToCartProduct.url, {
+  const response = await fetchWithAuth(SummaryApi.addToCartProduct.url, {
      method: SummaryApi.addToCartProduct.method,
-     credentials : 'include',
      headers: {
       "content-type": "application/json",
      },

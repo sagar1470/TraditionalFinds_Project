@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import SummaryApi from '../common'
 import moment from 'moment'
 import displayINRCurrency from '../helpers/displayCurrency'
+import { fetchWithAuth } from '../helpers/authToken'
 
 
 const PaidOrder = () => {
@@ -13,9 +14,8 @@ const PaidOrder = () => {
      crashed the `data.map` below. */
   const fetchOrderDetail = async()=>{
     try {
-      const response = await fetch(SummaryApi.order.url, {
+      const response = await fetchWithAuth(SummaryApi.order.url, {
         method : SummaryApi.order.method,
-        credentials: "include",
         headers : {
           'Content-Type' : 'application/json'
         }

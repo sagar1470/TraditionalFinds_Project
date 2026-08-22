@@ -4,6 +4,7 @@ import { toast } from 'react-toastify'
 import ROLE from '../common/role'
 import SummaryApi from '../common'
 import Modal from './ui/Modal'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const ROLE_DESCRIPTIONS = {
   [ROLE.ADMIN]: 'Full access to the admin panel: products, orders and user roles.',
@@ -18,7 +19,7 @@ const ChangeUserRole = ({ name, email, role, userId, onClose, onUpdated }) => {
   const updateUserRole = async () => {
     setSaving(true)
     try {
-      const response = await fetch(SummaryApi.updateUser.url, {
+      const response = await fetchWithAuth(SummaryApi.updateUser.url, {
         method: SummaryApi.updateUser.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

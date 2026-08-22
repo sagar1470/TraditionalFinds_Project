@@ -7,6 +7,7 @@ import SummaryApi from '../common'
 import displayNPRCurrency from '../helpers/displayCurrency'
 import EmptyState from '../components/ui/EmptyState'
 import PageHeader from '../components/ui/PageHeader'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const AllOrderRequest = () => {
   const [requests, setRequests] = useState([])
@@ -16,7 +17,7 @@ const AllOrderRequest = () => {
   const fetchRequests = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(SummaryApi.AllUserOrderRequest.url, {
+      const response = await fetchWithAuth(SummaryApi.AllUserOrderRequest.url, {
         method: SummaryApi.AllUserOrderRequest.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

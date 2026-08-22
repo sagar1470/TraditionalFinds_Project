@@ -8,6 +8,7 @@ import uploadImage from '../../helpers/uploadImage'
 import displayNPRCurrency from '../../helpers/displayCurrency'
 import DisplayImage from '../DisplayImage'
 import Modal from '../ui/Modal'
+import { fetchWithAuth } from '../../helpers/authToken'
 
 const EMPTY_PRODUCT = {
   productName: '',

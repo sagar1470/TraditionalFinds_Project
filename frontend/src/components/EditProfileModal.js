@@ -9,6 +9,7 @@ import uploadImage from '../helpers/uploadImage'
 import { setUserDetails } from '../store/userSlice'
 import FormField from './ui/FormField'
 import Modal from './ui/Modal'
+import { fetchWithAuth } from '../helpers/authToken'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -101,7 +102,7 @@ const EditProfileModal = ({ onClose }) => {
 
     setSaving(true)
     try {
-      const response = await fetch(SummaryApi.updateUser.url, {
+      const response = await fetchWithAuth(SummaryApi.updateUser.url, {
         method: SummaryApi.updateUser.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

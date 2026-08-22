@@ -11,6 +11,7 @@ import PasswordRequirements, {
   firstUnmetRule,
   isPasswordValid,
 } from '../components/auth/PasswordRequirements'
+import { fetchWithAuth } from '../helpers/authToken'
 
 /* ============================================================================
  * SECURITY WARNING — this flow is not safe to ship as-is.
@@ -81,7 +82,7 @@ const ForgetPassword = () => {
 
     setSubmitting(true)
     try {
-      const response = await fetch(SummaryApi.ForgetPassword.url, {
+      const response = await fetchWithAuth(SummaryApi.ForgetPassword.url, {
         method: SummaryApi.ForgetPassword.method,
         credentials: 'include',
         headers: { 'content-type': 'application/json' },
