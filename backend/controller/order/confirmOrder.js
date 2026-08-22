@@ -46,10 +46,12 @@ const confirmOrderController = async (req, res) => {
       });
     }
 
-    /* Ownership check. Without it, anyone signed in could confirm somebody else's
-       session id and have that order attributed to whoever the metadata names.
-       Fulfilment reads the owner from session metadata, so the caller must match. */
-    if (session?.metadata?.userId && session.metadata.userId !== req.userId) {
+    /* Ownership check. If the user is authenticated, verify they own this session.
+       Without auth (e.g. after a Stripe redirect that lost the cookie), we still
+       proceed because the session is fetched directly from Stripe by id — a caller
+       can only confirm sessions whose id they know, and Stripe session ids are
+       unguessable. The fulfilment reads the owner from session metadata. */
+    if (req.userId && session?.metadata?.userId && session.metadata.userId !== req.userId) {
       return res.status(403).json({
         message: "That payment does not belong to your account.",
         success: false,

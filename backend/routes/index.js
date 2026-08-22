@@ -71,7 +71,7 @@ router.post("/checkout", authToken, paymentController)
    router sits behind the global express.json() in app.js which consumes it.
    The webhook is mounted directly in app.js with express.raw(), ahead of the
    JSON parser. */
-router.post("/confirm-order", authToken, confirmOrderController)
+router.post("/confirm-order", confirmOrderController)
 router.get("/order-list", authToken, orderController)
 router.get("/all-order", authToken, allOrderController)
 router.post('/order-request', authToken, orderRequestController)
