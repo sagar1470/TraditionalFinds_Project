@@ -27,7 +27,9 @@ export function authHeaders(extra = {}) {
 
 /**
  * Drop-in replacement for fetch that automatically attaches the auth token.
- * Keeps credentials: 'include' for backward compat with cookies on localhost.
+ * On localhost (same-origin), cookies work fine so credentials are included.
+ * On production (cross-site), we skip credentials to avoid Chrome's third-party
+ * cookie blocking — the Authorization header handles auth instead.
  */
 export async function fetchWithAuth(url, options = {}) {
   const token = getToken();
@@ -35,9 +37,14 @@ export async function fetchWithAuth(url, options = {}) {
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
+
+  // Only include credentials on same-origin (localhost dev).
+  // Cross-site credentials trigger Chrome's third-party cookie blocking.
+  const isSameOrigin = url.startsWith('/') || url.startsWith(window.location.origin);
+
   return fetch(url, {
     ...options,
-    credentials: 'include',
+    credentials: isSameOrigin ? 'include' : 'omit',
     headers,
   });
 }
