@@ -128,7 +128,14 @@ const paymentController = async (req, res) => {
             billing_address_collection: 'auto',
             shipping_options: [
                 {
-                    shipping_rate: process.env.SHIPPING_RATE
+                    shipping_rate_data: {
+                        type: 'fixed_amount',
+                        fixed_amount: {
+                            amount: 88,
+                            currency: 'usd',
+                        },
+                        display_name: 'Shipping Charge',
+                    }
                 }
             ],
             metadata: {
